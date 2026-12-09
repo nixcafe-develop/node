@@ -1,6 +1,6 @@
 # Node.js development template
 
-Nix flake template for Node.js projects. It provides a development shell with Node.js, Corepack, Bun, Deno, and the `ni` package manager wrapper, plus git hooks and a flake formatter. The flake is built with [purr](https://flakehub.com/f/nixcafe/purr) and [git-hooks.nix](https://flakehub.com/f/cachix/git-hooks.nix).
+Nix flake template for Node.js projects. It provides a development shell with Node.js, pnpm, Yarn, Bun, Deno, and the `ni` package manager wrapper, plus git hooks and a flake formatter. The flake is built with [purr](https://flakehub.com/f/nixcafe/purr) and [git-hooks.nix](https://flakehub.com/f/cachix/git-hooks.nix).
 
 This repository is part of the [develop-templates](https://github.com/nixcafe/develop-templates) collection.
 
@@ -49,16 +49,17 @@ ni express
 
 | Tool | Purpose |
 |------|---------|
-| `node` | Node.js runtime from `pkgs.nodejs` |
-| `corepack` | Package manager shim for pnpm and yarn |
-| `ni`, `nr`, `nlx`, `nun`, `nci` | Commands from [@antfu/ni](https://github.com/antfu/ni) |
+| `node` | Node.js runtime and npm from `pkgs.nodejs` |
+| `pnpm` | pnpm package manager |
+| `yarn` | Yarn Berry from `pkgs.yarn-berry` |
 | `bun` | Bun runtime and bundler |
 | `deno` | Deno runtime |
+| `ni`, `nr`, `nlx`, `nun`, `nci` | Commands from [@antfu/ni](https://github.com/antfu/ni) |
 | `nixfmt-tree` | Nix formatter exposed via `nix fmt` |
 | `deadnix` | Dead Nix code linter enabled in git hooks |
 | `statix` | Nix static analysis linter enabled in git hooks |
 
-The shell adds `node_modules/.bin` to `PATH` when that directory exists. It also sets `COREPACK_ENABLE_DOWNLOAD_PROMPT=0` and prints the Node.js version when the shell starts.
+The shell adds `node_modules/.bin` to `PATH` when that directory exists and prints the Node.js version when the shell starts.
 
 ## Customization
 
@@ -88,7 +89,7 @@ purr loads overlays from `develop/overlays/` and applies them to `pkgs`. Create 
 
 ```nix
 final: _prev: {
-  nodejs = final.nodejs_22;
+  nodejs = final.nodejs_26;
 }
 ```
 
@@ -101,10 +102,11 @@ Edit `develop/shells/default/default.nix` and add entries to `packages`:
 ```nix
 packages = with pkgs; [
   node
-  corepack
-  ni # @antfu/ni
+  pnpm
+  yarn-berry
   bun
   deno
+  ni # @antfu/ni
   ffmpeg
   openssl
 ];
