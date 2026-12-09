@@ -11,10 +11,11 @@ in
 pkgs.mkShell {
   packages = with pkgs; [
     node
-    corepack
-    ni # @antfu/ni
+    pnpm
+    yarn-berry
     bun
     deno
+    ni # @antfu/ni
   ];
 
   shellHook = ''
@@ -24,7 +25,6 @@ pkgs.mkShell {
       export PATH="$PWD/node_modules/.bin:$PATH"
     fi
 
-    export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
     echo "node version: $(${node}/bin/node --version)"
   '';
 
